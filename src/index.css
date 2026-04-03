@@ -20,4 +20,5 @@
   --color-label-inverse: #040d18;
 
   --font-sans: "Mulish", sans-serif;
+  --text-color: var(--color-accent-paragraph);
 }

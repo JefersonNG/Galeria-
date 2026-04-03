@@ -11,7 +11,7 @@ export const cardVariants = tv({
       primary: "bg-background-primary",
     },
     size: {
-      none: "",
+      none: "p-1",
       md: "p-3",
       lg: "p-6",
     },
