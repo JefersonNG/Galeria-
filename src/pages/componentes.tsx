@@ -16,7 +16,7 @@ import {
 import { Dialog } from "@radix-ui/react-dialog";
 import Divider from "../components/divider";
 import Icon from "../components/icon";
-import ImageFilePreview from "../components/image-file-preview";
+import ImagePreview from "../components/image-preview";
 
 import InputCheckbox from "../components/input-checkbox";
 import InputSingleFile from "../components/input-single-file";
@@ -32,11 +32,11 @@ export default function Components() {
   const fileSource = file?.[0] ? URL.createObjectURL(file[0]) : undefined;
 
   return (
-    <div className="w-full h-full bg-background-tertiary p-5">
+    <div className="w-full h-full  p-5">
       <div className=" mb-4">
         <Alert>Alerta Info</Alert>
       </div>
-      <div>
+      <div className="mb-3 space-x-2">
         <Badge size="xs">None XS</Badge>
         <Badge size="sm" variant="ghost">
           Ghost sm
@@ -101,7 +101,7 @@ export default function Components() {
         <InputSingleFile
           allowExtension={["png"]}
           maxFileSizeMB={50}
-          replaceBy={<ImageFilePreview src={fileSource} alt="Imagem upload" />}
+          replaceBy={<ImagePreview src={fileSource} alt="Imagem upload" />}
           {...form.register("file")}
           form={form}
         />
