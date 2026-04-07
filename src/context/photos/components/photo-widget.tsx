@@ -1,9 +1,9 @@
-import ImagePreview from "../../components/image-preview";
-import Skeleton from "../../components/skeleton";
-import Text from "../../components/text";
-import type { Photo } from "../photos/photo";
-import Badge from "../../components/badge";
-import { buttonTextVariants, buttonVariants } from "../../components/button";
+import ImagePreview from "../../../components/image-preview";
+import Skeleton from "../../../components/skeleton";
+import Text from "../../../components/text";
+import type { Photo } from "../photo";
+import Badge from "../../../components/badge";
+import { buttonTextVariants, buttonVariants } from "../../../components/button";
 import { Link } from "react-router";
 
 interface PhotoWidgetProps {
@@ -16,12 +16,12 @@ export default function PhotoWidget({ photo, loading }: PhotoWidgetProps) {
     <div className="flex flex-col gap-4">
       {!loading ? (
         <ImagePreview
-          src={`imagens/${photo.imageId}`}
+          src={`${import.meta.env.VITE_IMAGES_URL}/${photo?.imageId}`}
           title={photo.title}
           imageClassName="rounded-lg h-[10.875rem]"
         />
       ) : (
-        <Skeleton className="w-full h-[10.875rem] rounded-lg" />
+        <Skeleton className="w-full h-43.5 rounded-lg" />
       )}
 
       <div className="flex flex-col gap-2">
@@ -32,7 +32,7 @@ export default function PhotoWidget({ photo, loading }: PhotoWidgetProps) {
         ) : (
           <Skeleton className="w-full h-6" />
         )}
-        <div className="flex gap-1 min-h-[1.375rem]">
+        <div className="flex gap-1 min-h-5.5">
           {!loading ? (
             <>
               {photo.albums.slice(0, 1).map((album) => (
@@ -57,7 +57,7 @@ export default function PhotoWidget({ photo, loading }: PhotoWidgetProps) {
             variant: "secondary",
             className: "px-2 py-2",
           })}
-          to={`/fotos/${photo.id}`}
+          to={`/image/${photo.id}`}
         >
           <Text
             className={buttonTextVariants({

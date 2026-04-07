@@ -1,42 +1,18 @@
 import Container from "../components/container";
 import AlbumsFilter from "../context/albums/components/albums-filter";
+import useAlbums from "../context/albums/hooks/use-album";
 
-import PhotoList from "../context/components/photos-list";
+import PhotoList from "../context/photos/components/photos-list";
+import usePhotos from "../context/photos/hooks/use-photos";
 
 export default function PageHome() {
+  const { albums, isLoadingAlbums } = useAlbums();
+  const { photos, isLoadingPhotos } = usePhotos();
+
   return (
     <Container>
-      <AlbumsFilter
-        albums={[
-          { id: "12", title: "Album - 1" },
-          { id: "123", title: "Album - 2" },
-          { id: "1234", title: "Album - 3" },
-        ]}
-      />
-      <PhotoList
-        photos={[
-          {
-            id: "1234",
-            title: "Primeira foto",
-            imageId: "pordosol.png",
-            albums: [
-              { id: "1234", title: "Album - 1" },
-              { id: "1234", title: "Album - 2" },
-              { id: "1234", title: "Album - 3" },
-            ],
-          },
-          {
-            id: "12",
-            title: "Primeira foto",
-            imageId: "pordosol.png",
-            albums: [
-              { id: "1234", title: "Album - 1" },
-              { id: "1234", title: "Album - 2" },
-              { id: "1234", title: "Album - 3" },
-            ],
-          },
-        ]}
-      />
+      <AlbumsFilter albums={albums} loading={isLoadingAlbums} />
+      <PhotoList loading={isLoadingPhotos} photos={photos} />
     </Container>
   );
 }

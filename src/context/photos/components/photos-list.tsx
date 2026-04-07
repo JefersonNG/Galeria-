@@ -1,6 +1,6 @@
-import Skeleton from "../../components/skeleton";
-import Text from "../../components/text";
-import type { Photo } from "../photos/photo";
+import Skeleton from "../../../components/skeleton";
+import Text from "../../../components/text";
+import type { Photo } from "../photo";
 import PhotoWidget from "./photo-widget";
 
 interface PhotoListProps {

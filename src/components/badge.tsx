@@ -36,8 +36,8 @@ export const badgeTextVariants = tv({
 export const badgeSkeletonVariants = tv({
   variants: {
     size: {
-      xs: "w-12 h-[1.375rem]",
-      sm: "w-16 h-[1.875rem]",
+      xs: "w-12 h-5.5",
+      sm: "w-16 h-7.5",
     },
   },
   defaultVariants: {

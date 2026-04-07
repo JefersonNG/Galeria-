@@ -1,16 +1,25 @@
+import { cx } from "tailwind-variants";
 import Button from "../../../components/button";
 import Skeleton from "../../../components/skeleton";
 import Text from "../../../components/text";
 import type { Album } from "../album";
 
-interface AlbumsFilterProps {
-  albums: Album[];
+interface AlbumsFilterProps extends React.ComponentProps<"div"> {
   loading?: boolean;
+  albums: Album[];
 }
 
-export default function AlbumsFilter({ albums, loading }: AlbumsFilterProps) {
+export default function AlbumsFilter({
+  albums,
+  loading,
+  className,
+  ...props
+}: AlbumsFilterProps) {
   return (
-    <div className="flex items-center gap-3.5 overflow-x-auto">
+    <div
+      {...props}
+      className={cx("flex items-center gap-3.5 overflow-x-auto", className)}
+    >
       <Text variant="heading-small">Álbuns</Text>
       {!loading
         ? albums.length > 0 && (
@@ -30,7 +39,7 @@ export default function AlbumsFilter({ albums, loading }: AlbumsFilterProps) {
               ))}
             </div>
           )
-        : Array.from({ length: 3 }).map((_, index) => (
+        : Array.from({ length: 5 }).map((_, index) => (
             <Skeleton key={index} className="h-7 w-15" />
           ))}
     </div>

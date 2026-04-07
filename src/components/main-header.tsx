@@ -5,6 +5,8 @@ import { cx } from "tailwind-variants";
 import Button from "./button";
 import PhotosSearch from "./photos-search";
 import Divider from "./divider";
+import PhotoNewDialog from "../context/photos/components/photo-new-dialog";
+import AlbumNewDialog from "../context/albums/components/album-new-dialog";
 
 interface MainHeaderProps extends React.ComponentProps<typeof Container> {}
 
@@ -23,8 +25,10 @@ export default function MainHeader({ className, ...props }: MainHeaderProps) {
       <Divider orientation="vertical" className="h-10" />
 
       <div className="flex gap-3 items-center">
-        <Button>Nova Foto</Button>
-        <Button variant="secondary">Criar álbum</Button>
+        <PhotoNewDialog trigger={<Button>Nova Foto</Button>} />
+        <AlbumNewDialog
+          trigger={<Button variant="secondary">Criar álbum</Button>}
+        />
       </div>
     </Container>
   );

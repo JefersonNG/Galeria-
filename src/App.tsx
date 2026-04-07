@@ -3,18 +3,26 @@ import Components from "./pages/componentes";
 import LayoutMain from "./pages/layout-main";
 import PageHome from "./pages/page-home";
 import PagePhotoDetails from "./pages/page-photo-details";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { NuqsAdapter } from "nuqs/adapters/react-router/v7";
+
+const queryClient = new QueryClient();
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<LayoutMain />}>
-          <Route index element={<PageHome />} />
-          <Route path="photo/:id" element={<PagePhotoDetails />} />
-          <Route path="components" element={<Components />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <NuqsAdapter>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<LayoutMain />}>
+              <Route index element={<PageHome />} />
+              <Route path="image/:id" element={<PagePhotoDetails />} />
+              <Route path="components" element={<Components />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </NuqsAdapter>
+    </QueryClientProvider>
   );
 }
 
