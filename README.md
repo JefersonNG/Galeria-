@@ -1,75 +1,159 @@
-# React + TypeScript + Vite
+# Galeria+
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação full stack para organização de fotos em álbuns, com upload de imagens, filtros por álbum e busca por título.
 
-Currently, two official plugins are available:
+Frontend em React + Vite e backend em Fastify, com persistência local em arquivo JSON.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Demo do que o projeto entrega
 
-## React Compiler
+- Listagem de fotos em grade
+- Busca de fotos por título
+- Filtro de fotos por álbum
+- Criação de novas fotos com upload de imagem
+- Criação de álbuns e associação de fotos
+- Página de detalhes da foto
+- Navegação entre foto anterior e próxima
+- Exclusão de fotos
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Tecnologias
 
-Note: This will impact Vite dev & build performances.
+### Frontend
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS 4
+- React Router 7
+- TanStack Query
+- React Hook Form + Zod
+- Nuqs (estado de filtros na URL)
+- Sonner (toasts)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Backend
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js
+- Fastify
+- Zod
+- @fastify/multipart (upload)
+- @fastify/static (arquivos de imagem)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Arquitetura
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- src/: aplicação React
+- server/: API Fastify
+- data/db.json: banco local (JSON)
+- data/images/: imagens enviadas
+
+## Pré-requisitos
+
+- Node.js 18+
+- pnpm
+
+## Instalação
+
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Variáveis de ambiente
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Crie ou ajuste o arquivo .env na raiz do projeto:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_API_URL=http://localhost:5799
+VITE_IMAGES_URL=http://localhost:5799/images
 ```
+
+## Como rodar (desenvolvimento)
+
+Execute em dois terminais:
+
+### Terminal 1 - API
+
+```bash
+pnpm dev-server
+```
+
+### Terminal 2 - Frontend
+
+```bash
+pnpm dev
+```
+
+Aplicação web: http://localhost:5173
+
+API: http://localhost:5799
+
+Health check: http://localhost:5799/health
+
+## Scripts disponíveis
+
+| Script            | Descrição                          |
+| ----------------- | ---------------------------------- |
+| pnpm dev          | Inicia frontend com Vite           |
+| pnpm build        | Gera build de produção do frontend |
+| pnpm preview      | Sobe preview da build de frontend  |
+| pnpm lint         | Executa lint do projeto            |
+| pnpm build-server | Faz build da API com tsup          |
+| pnpm dev-server   | API em modo watch                  |
+| pnpm run-server   | Executa API já compilada           |
+
+## Endpoints principais da API
+
+### Álbuns
+
+- GET /albums
+- GET /albums/:id
+- POST /albums
+- DELETE /albums/:id
+
+### Fotos
+
+- GET /photos
+- GET /photos/:id
+- POST /photos
+- POST /photos/:id/image
+- PATCH /photos/:id
+- DELETE /photos/:id
+- PUT /photos/:id/albums
+
+## Fluxos de uso
+
+1. Criar uma foto (título + upload)
+2. Opcionalmente associar a foto a um ou mais álbuns
+3. Filtrar fotos por álbum
+4. Buscar por título
+5. Abrir detalhes e navegar entre fotos
+6. Excluir foto quando necessário
+
+## Estrutura resumida de pastas
+
+```text
+.
+├── data/
+│   ├── db.json
+│   └── images/
+├── server/
+│   ├── albums/
+│   ├── photos/
+│   ├── services/
+│   └── main.ts
+└── src/
+    ├── components/
+    ├── context/
+    ├── helpers/
+    ├── pages/
+    └── App.tsx
+```
+
+## Build para produção
+
+```bash
+pnpm build
+pnpm build-server
+pnpm run-server
+```
+
+## Licença
+
+Este projeto é para fins educacionais.
