@@ -28,13 +28,13 @@ export default function PhotoNavigator({
             icon={ArrowLeftIcon}
             variant="secondary"
             disabled={!previousPhotoId}
-            onClick={() => navigate(`/fotos/${previousPhotoId}`)}
+            onClick={() => navigate(`/image/${previousPhotoId}`)}
           />
           <Button
             variant="secondary"
             icon={ArrowRightIcon}
             disabled={!nextPhotoId}
-            onClick={() => navigate(`/fotos/${nextPhotoId}`)}
+            onClick={() => navigate(`/image/${nextPhotoId}`)}
           >
             Proxima imagem
           </Button>

@@ -1,6 +1,6 @@
 import Container from "../components/container";
 import AlbumsFilter from "../context/albums/components/albums-filter";
-import useAlbums from "../context/albums/hooks/use-album";
+import useAlbums from "../context/albums/hooks/use-albums";
 
 import PhotoList from "../context/photos/components/photos-list";
 import usePhotos from "../context/photos/hooks/use-photos";

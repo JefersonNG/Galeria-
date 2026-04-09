@@ -1,7 +1,9 @@
+import { useTransition } from "react";
 import Divider from "../../../components/divider";
 import InputCheckbox from "../../../components/input-checkbox";
 import Skeleton from "../../../components/skeleton";
 import Text from "../../../components/text";
+import usePhotoAlbums from "../../photos/hooks/use-photo-albums";
 import type { Photo } from "../../photos/photo";
 import type { Album } from "../album";
 
@@ -15,8 +17,11 @@ export default function AlbumsListSelect({
   albums,
   photo,
 }: AlbumsListSelectProps) {
+  const [isUpdatePhotoOnAlbum, setIsUpdatePhotoOnAlbum] = useTransition();
+  const { managePhotoOnAlbum } = usePhotoAlbums();
+
   function isChecked(albumId: string) {
-    return photo?.albums?.some((album) => album.id === albumId);
+    return photo.albums?.some((album) => album.id === albumId);
   }
 
   function handlePhotoOnAlbums(albumId: string) {
@@ -30,7 +35,9 @@ export default function AlbumsListSelect({
       albumsIds = [...photo.albums.map((album) => album.id), albumId];
     }
 
-    console.log(albumsIds);
+    setIsUpdatePhotoOnAlbum(async () => {
+      await managePhotoOnAlbum(photo.id, albumsIds);
+    });
   }
 
   return (
@@ -44,7 +51,8 @@ export default function AlbumsListSelect({
                 </Text>
                 <InputCheckbox
                   defaultChecked={isChecked(album.id)}
-                  onClick={() => handlePhotoOnAlbums(album.id)}
+                  onChange={() => handlePhotoOnAlbums(album.id)}
+                  disabled={isUpdatePhotoOnAlbum}
                 />
               </div>
               {index !== albums.length - 1 && <Divider className="mt-4" />}

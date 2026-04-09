@@ -3,6 +3,7 @@ import Button from "../../../components/button";
 import Skeleton from "../../../components/skeleton";
 import Text from "../../../components/text";
 import type { Album } from "../album";
+import usePhotos from "../../photos/hooks/use-photos";
 
 interface AlbumsFilterProps extends React.ComponentProps<"div"> {
   loading?: boolean;
@@ -15,24 +16,29 @@ export default function AlbumsFilter({
   className,
   ...props
 }: AlbumsFilterProps) {
+  const { filters } = usePhotos();
+
   return (
-    <div
-      {...props}
-      className={cx("flex items-center gap-3.5 overflow-x-auto", className)}
-    >
+    <div {...props} className={cx("flex items-center gap-3.5", className)}>
       <Text variant="heading-small">Álbuns</Text>
       {!loading
         ? albums.length > 0 && (
-            <div className="flex gap-3">
-              <Button size="sm" className="cursor-pointer">
+            <div className="flex gap-3 overflow-x-scroll scrollbar-hide max-w-full">
+              <Button
+                size="sm"
+                className="cursor-pointer"
+                variant={filters.albumId === null ? "primary" : "ghost"}
+                onClick={() => filters.setAlbumId(null)}
+              >
                 Todos
               </Button>
               {albums.map((album) => (
                 <Button
                   key={album.id}
-                  variant="ghost"
+                  variant={filters.albumId === album.id ? "primary" : "ghost"}
                   size="sm"
-                  className="cursor-pointer"
+                  className="cursor-pointer min-w-fit"
+                  onClick={() => filters.setAlbumId(album.id)}
                 >
                   {album.title}
                 </Button>

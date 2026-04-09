@@ -1,40 +1,53 @@
 import Text from "../components/text";
 import Container from "../components/container";
-import type { Photo } from "../context/photos/photo";
 import Skeleton from "../components/skeleton";
 import PhotoNavigator from "../context/photos/components/photos-navigation";
 import ImagePreview from "../components/image-preview";
 import Button from "../components/button";
 import AlbumsListSelect from "../context/albums/components/albums-list-select";
-import useAlbums from "../context/albums/hooks/use-album";
-import usePhotos from "../context/photos/hooks/use-photos";
+import useAlbums from "../context/albums/hooks/use-albums";
 import { useParams } from "react-router";
+import usePhoto from "../context/photos/hooks/use-photo";
+import { useTransition } from "react";
 
 export default function PagePhotoDetails() {
-  const { albums, isLoadingAlbums } = useAlbums();
-  const { photos, isLoadingPhotos } = usePhotos();
-
   const { id } = useParams();
+  const { albums, isLoadingAlbums } = useAlbums();
 
-  const photo = photos.findLast((photo) => photo.id === id) || ({} as Photo);
-  console.log(photo);
+  const { photo, isLoading, previousPhotoId, nextPhotoId, deletePhoto } =
+    usePhoto(id);
+
+  const [isDeletingPhoto, setIsDeletingPhoto] = useTransition();
+
+  function handleDeletePhoto() {
+    setIsDeletingPhoto(async () => {
+      if (id) await deletePhoto(id);
+    });
+  }
+
+  if ((!photo && !isLoading) || !photo) {
+    return <div>Foto nao encontrada</div>;
+  }
 
   return (
     <Container>
       <header className="flex items-center justify-between gap-8 mb-8">
-        {!isLoadingPhotos ? (
+        {!isLoading ? (
           <Text as="h2" variant="heading-large">
-            {photo?.title}
+            {photo.title}
           </Text>
         ) : (
           <Skeleton className="w-48 h-8" />
         )}
-        <PhotoNavigator />
+        <PhotoNavigator
+          previousPhotoId={previousPhotoId}
+          nextPhotoId={nextPhotoId}
+        />
       </header>
 
       <div className="grid grid-cols-[21rem_1fr] gap-24">
         <div className="flex flex-col gap-3">
-          {!isLoadingPhotos && photo ? (
+          {!isLoading ? (
             <ImagePreview
               src={`${import.meta.env.VITE_IMAGES_URL}/${photo.imageId}`}
               title={photo.title}
@@ -43,9 +56,14 @@ export default function PagePhotoDetails() {
           ) : (
             <Skeleton className="h-84" />
           )}
-          {!isLoadingPhotos ? (
-            <Button className="w-min" variant="destructive">
-              Excluir
+          {!isLoading ? (
+            <Button
+              onClick={handleDeletePhoto}
+              disabled={isDeletingPhoto}
+              className="w-min"
+              variant="destructive"
+            >
+              {isDeletingPhoto ? "Deletando" : "Excluir"}
             </Button>
           ) : (
             <Skeleton className="w-20 h-8" />
